@@ -1,0 +1,59 @@
+"""
+Proje genelinde kullanılan ayarlar.
+
+Tüm sabitler (dosya yolları, rastgelelik tohumu, etiket aileleri, bölme
+oranları) tek bir yerde tutulur. Böylece deneyler tekrar üretilebilir ve
+bir ayarı değiştirmek için tek bir dosyayı düzenlemek yeterlidir.
+"""
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Dosya yolları
+# ---------------------------------------------------------------------------
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
+RESULTS_DIR = PROJECT_ROOT / "results"
+MODELS_DIR = PROJECT_ROOT / "saved_models"
+
+RAW_LOG_PATH = DATA_DIR / "BGL.log"              # Ham log dosyası
+PROCESSED_PATH = DATA_DIR / "bgl_processed.csv"   # Ön işlenmiş veri
+
+# ---------------------------------------------------------------------------
+# Veri kaynağı (Loghub, Zenodo kaydı 8196385)
+# ---------------------------------------------------------------------------
+BGL_URL = "https://zenodo.org/records/8196385/files/BGL.zip?download=1"
+BGL_ZIP_MD5 = "4452953c470f2d95fcb32d5f6e733f7a"  # İndirilen dosyanın bütünlük kontrolü
+
+# ---------------------------------------------------------------------------
+# Tekrar üretilebilirlik
+# ---------------------------------------------------------------------------
+RANDOM_SEED = 42
+
+# ---------------------------------------------------------------------------
+# Etiketler
+# ---------------------------------------------------------------------------
+# BGL'de her satırın ilk sütunu uyarı kategorisidir; "-" uyarı olmayan
+# (normal) satırları gösterir. Kategori adlarının önekleri hatanın hangi
+# katmandan geldiğini belirtir. Tek mesajdan oluşan kategorileri ayrı ayrı
+# öğrenmek/test etmek mümkün olmadığı için kategoriler ailelere toplanır.
+NORMAL_LABEL = "-"
+FAMILY_PREFIXES = {
+    "KERN": "cekirdek",   # İşletim sistemi çekirdeği / donanım kaynaklı hatalar
+    "APP": "uygulama",    # Uygulama (iş) kaynaklı hatalar
+}
+NORMAL_FAMILY = "normal"
+OTHER_FAMILY = "diger"    # Diğer önekler (ör. ağ bağlantısı, izleme servisleri)
+
+# Modelin tahmin edeceği hedef: "family" (aile) veya "category" (ham kategori)
+TARGET = "family"
+
+# ---------------------------------------------------------------------------
+# Ön işleme
+# ---------------------------------------------------------------------------
+# Aynı mesaj kalıbından (şablondan) en fazla kaç satır tutulacağı.
+# BGL'de bazı kalıplar yüz binlerce kez tekrar eder; sınır koymak hem
+# sınıf dengesizliğini azaltır hem de BERT eğitim süresini makul tutar.
+MAX_ROWS_PER_TEMPLATE = 200
+
+# Test kümesinin oranı (1 / TEST_FOLDS = %20)
+TEST_FOLDS = 5
