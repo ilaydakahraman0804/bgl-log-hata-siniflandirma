@@ -90,6 +90,10 @@ def preprocess(df: pd.DataFrame,
     out["family"] = out["category"].map(category_to_family)
     out["template"] = out["text"].map(mask_message)
 
+   # Kapsam dışı ailelerin çıkarılması (gerekçe: config.EXCLUDED_FAMILIES)
+    out = out[~out["family"].isin(config.EXCLUDED_FAMILIES)]
+    stats["kapsam_disi_sonrasi"] = len(out)
+
     # Maskeleme sonrası tamamen boş kalan mesajlar (ör. yalnızca sayıdan oluşan) atılır.
     out = out[out["template"].str.len() > 0]
     stats["bos_mesaj_sonrasi"] = len(out)
