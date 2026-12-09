@@ -1,0 +1,10 @@
+# Veri ve eğitilmiş modeller depoya eklenmez (çok büyükler).
+# Veri, scripts/00_download_data.py ile tekrar indirilebilir.
+data/*
+!data/.gitkeep
+saved_models/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
