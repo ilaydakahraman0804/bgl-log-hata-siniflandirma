@@ -44,6 +44,12 @@ FAMILY_PREFIXES = {
 NORMAL_FAMILY = "normal"
 OTHER_FAMILY = "diger"    # Diğer önekler (ör. ağ bağlantısı, izleme servisleri)
 
+# Deneylerden çıkarılan aileler. "diger" ailesi tüm veride yalnızca 271 satır
+# (ön işleme sonrası 27 satır, 15 farklı şablon) içerdiği ve birbiriyle ilgisiz
+# hata türlerinden (ağ, izleme, yönetim) oluştuğu için güvenilir şekilde
+# öğrenilemez ve değerlendirilemez; bu nedenle kapsam dışı bırakılmıştır.
+EXCLUDED_FAMILIES = ["diger"]
+
 # Modelin tahmin edeceği hedef: "family" (aile) veya "category" (ham kategori)
 TARGET = "family"
 
