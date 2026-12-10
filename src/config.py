@@ -64,6 +64,16 @@ MAX_ROWS_PER_TEMPLATE = 200
 # Test kümesinin oranı (1 / TEST_FOLDS = %20)
 TEST_FOLDS = 5
 
+# Her senaryoda kaç kat (fold) değerlendirileceği.
+#   random  : 1 kat yeterli (aynı şablonların örnekleri her iki kümede de
+#             bulunduğundan sonuçlar bölmeye pek duyarlı değildir).
+#   template: 5 katlı çapraz doğrulama. Hata ailelerindeki şablon sayısı az
+#             olduğundan (çekirdek 45, uygulama 17) tek bir bölmenin sonucu,
+#             hangi şablonların teste düştüğüne aşırı bağlıdır. 5 katta her
+#             şablon tam bir kez test edilir; ortalama ± standart sapma
+#             raporlanır.
+EVAL_FOLDS = {"random": 1, "template": 5}
+
 # ---------------------------------------------------------------------------
 # Transformer modelleri (BERT / DistilBERT)
 # ---------------------------------------------------------------------------

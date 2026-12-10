@@ -1,71 +1,56 @@
 """
 Adım 2: Temel model (TF-IDF + Lojistik Regresyon) eğitimi ve değerlendirmesi.
 
-Model iki senaryoda eğitilir ve test edilir:
-  - random   : satır bazında bölme ("kolay sınav")
-  - template : şablon bazında bölme ("zor sınav", görülmemiş mesaj kalıpları)
+Senaryolar:
+  - random   : satır bazında bölme, 1 kat ("kolay sınav")
+  - template : şablon bazında bölme, 5 katlı çapraz doğrulama ("zor sınav")
 
-Çıktılar (results/ altında):
-  - baseline_sonuclar.json        : başarı ve verimlilik ölçütleri
-  - baseline_<senaryo>_cm.png     : karışıklık matrisleri
-Model: saved_models/baseline_<senaryo>.joblib
+Verimlilik ölçütleri (hız, boyut) ilk katta ölçülür.
+İlk katın modeli saved_models/baseline_<senaryo>.joblib olarak kaydedilir.
 
 Kullanım:
     python scripts/02_train_baseline.py
 """
-import json
-
 import _setup_path  # noqa: F401
 import joblib
 import pandas as pd
 
 from src import config
-from src.evaluation import (classification_metrics, measure_throughput,
-                            pickle_size_mb, save_confusion_matrix)
+from src.evaluation import measure_throughput, pickle_size_mb
+from src.experiment import run_experiment
 from src.models.baseline import build_baseline
-from src.preprocessing import encode_labels, split_data
+from src.preprocessing import encode_labels
 
 
 def main():
     df = pd.read_csv(config.PROCESSED_PATH, keep_default_na=False)
     y, encoder = encode_labels(df)
     class_names = list(encoder.classes_)
+    texts = df["text"].tolist()
     print(f"Sınıflar: {class_names} | Toplam örnek: {len(df):,}")
-
     config.MODELS_DIR.mkdir(exist_ok=True)
-    config.RESULTS_DIR.mkdir(exist_ok=True)
-    results = {}
 
     for strategy in ["random", "template"]:
-        train_idx, test_idx = split_data(df, y, strategy)
-        X_train, X_test = df["text"].iloc[train_idx].tolist(), df["text"].iloc[test_idx].tolist()
-        y_train, y_test = y[train_idx], y[test_idx]
-        print(f"\n=== Senaryo: {strategy} | eğitim {len(train_idx):,} / test {len(test_idx):,} ===")
-        print("Test kümesi sınıf dağılımı:",
-              dict(zip(*[class_names, [int((y_test == i).sum()) for i in range(len(class_names))]])))
+        def fit_predict(fold, train_idx, test_idx, strategy=strategy):
+            X_train = [texts[i] for i in train_idx]
+            X_test = [texts[i] for i in test_idx]
+            model = build_baseline()
+            model.fit(X_train, y[train_idx])     # TF-IDF yalnızca eğitim verisiyle öğrenilir
+            y_pred = model.predict(X_test)
+            extra = {}
+            if fold == 0:
+                cpu_sample = X_test[:config.CPU_BENCHMARK_SAMPLES]
+                extra = {
+                    "satir_per_saniye_cpu": measure_throughput(model.predict, cpu_sample),
+                    "model_boyutu_mb": pickle_size_mb(model),
+                }
+                joblib.dump({"model": model, "classes": class_names},
+                            config.MODELS_DIR / f"baseline_{strategy}.joblib")
+                print(f"Hız (CPU): {extra['satir_per_saniye_cpu']:,.0f} satır/sn | "
+                      f"Boyut: {extra['model_boyutu_mb']:.2f} MB")
+            return y_pred, extra
 
-        model = build_baseline()
-        model.fit(X_train, y_train)          # TF-IDF yalnızca eğitim verisiyle öğrenilir
-        y_pred = model.predict(X_test)
-
-        metrics = classification_metrics(y_test, y_pred, class_names)
-        metrics["satir_per_saniye"] = measure_throughput(model.predict, X_test)
-        metrics["model_boyutu_mb"] = pickle_size_mb(model)
-        metrics["egitim_boyutu"], metrics["test_boyutu"] = len(train_idx), len(test_idx)
-        results[strategy] = metrics
-
-        print(f"Makro F1: {metrics['makro_f1']:.4f} | "
-              f"Hız: {metrics['satir_per_saniye']:,.0f} satır/sn | "
-              f"Boyut: {metrics['model_boyutu_mb']:.2f} MB")
-        save_confusion_matrix(y_test, y_pred, class_names,
-                              f"TF-IDF + LR ({strategy})",
-                              config.RESULTS_DIR / f"baseline_{strategy}_cm.png")
-        joblib.dump({"model": model, "classes": class_names},
-                    config.MODELS_DIR / f"baseline_{strategy}.joblib")
-
-    with open(config.RESULTS_DIR / "baseline_sonuclar.json", "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
-    print("\n[bilgi] Sonuçlar results/baseline_sonuclar.json dosyasına kaydedildi.")
+        run_experiment("baseline", strategy, df, y, class_names, fit_predict)
 
 
 if __name__ == "__main__":

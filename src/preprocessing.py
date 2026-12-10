@@ -128,25 +128,31 @@ def encode_labels(df: pd.DataFrame, target: str = config.TARGET) -> tuple[np.nda
 # ---------------------------------------------------------------------------
 # 5) Eğitim/test bölme
 # ---------------------------------------------------------------------------
-def split_data(df: pd.DataFrame, y: np.ndarray, strategy: str,
+def split_data(df: pd.DataFrame, y: np.ndarray, strategy: str, fold: int = 0,
                n_folds: int = config.TEST_FOLDS, seed: int = config.RANDOM_SEED):
     """
-    Veriyi eğitim/test indekslerine böler (test oranı = 1/n_folds).
+    Veriyi eğitim/test indekslerine böler (test oranı ≈ 1/n_folds).
 
     strategy="random"   -> StratifiedKFold: satır bazında, sınıf oranları korunur.
     strategy="template" -> StratifiedGroupKFold: şablonlar grup kabul edilir;
                            aynı şablon iki kümede birden yer alamaz.
+    fold                -> Kaçıncı katın test kümesi olarak kullanılacağı (0..n_folds-1).
+                           Aynı tohumla aynı kat her zaman aynı bölmeyi verir; böylece
+                           tüm modeller birebir aynı eğitim/test kümeleriyle karşılaştırılır.
     """
     if strategy == "random":
         splitter = StratifiedKFold(n_splits=n_folds, shuffle=True, random_state=seed)
-        train_idx, test_idx = next(splitter.split(df, y))
+        folds = list(splitter.split(df, y))
     elif strategy == "template":
         splitter = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=seed)
         groups = df["template"].values
-        train_idx, test_idx = next(splitter.split(df, y, groups=groups))
-        # Sızıntı kontrolü: ortak şablon olmamalı.
-        overlap = set(groups[train_idx]) & set(groups[test_idx])
-        assert not overlap, f"Şablon sızıntısı: {len(overlap)} ortak şablon!"
+        folds = list(splitter.split(df, y, groups=groups))
     else:
         raise ValueError("strategy 'random' veya 'template' olmalı")
+
+    train_idx, test_idx = folds[fold]
+    if strategy == "template":
+        # Sızıntı kontrolü: eğitim ve testte ortak şablon olmamalı.
+        overlap = set(groups[train_idx]) & set(groups[test_idx])
+        assert not overlap, f"Şablon sızıntısı: {len(overlap)} ortak şablon!"
     return train_idx, test_idx
