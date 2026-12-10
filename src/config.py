@@ -63,3 +63,20 @@ MAX_ROWS_PER_TEMPLATE = 200
 
 # Test kümesinin oranı (1 / TEST_FOLDS = %20)
 TEST_FOLDS = 5
+
+# ---------------------------------------------------------------------------
+# Transformer modelleri (BERT / DistilBERT)
+# ---------------------------------------------------------------------------
+# Hugging Face model adları. Her ikisi de İngilizce metinle önceden eğitilmiş,
+# büyük/küçük harf duyarsız ("uncased") modellerdir; BGL log mesajları
+# İngilizce olduğu için uygundur.
+TRANSFORMER_MODELS = {
+    "distilbert": "distilbert-base-uncased",  # ~66M parametre (önerilen hafif model)
+    "bert": "bert-base-uncased",              # ~110M parametre (büyük model)
+}
+MAX_LENGTH = 64          # Bir log satırından alınacak en fazla token (log mesajları kısadır)
+BATCH_SIZE = 32          # Bir adımda işlenen örnek sayısı
+EPOCHS = 2               # Eğitim verisinin üzerinden kaç kez geçileceği
+LEARNING_RATE = 2e-5     # İnce ayar için standart öğrenme oranı
+WARMUP_RATIO = 0.1       # Eğitimin ilk %10'unda öğrenme oranı yavaşça artırılır
+CPU_BENCHMARK_SAMPLES = 1000  # CPU hız ölçümünde kullanılacak örnek sayısı

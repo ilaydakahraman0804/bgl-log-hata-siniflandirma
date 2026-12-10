@@ -90,7 +90,7 @@ def preprocess(df: pd.DataFrame,
     out["family"] = out["category"].map(category_to_family)
     out["template"] = out["text"].map(mask_message)
 
-   # Kapsam dışı ailelerin çıkarılması (gerekçe: config.EXCLUDED_FAMILIES)
+    # Kapsam dışı ailelerin çıkarılması (gerekçe: config.EXCLUDED_FAMILIES)
     out = out[~out["family"].isin(config.EXCLUDED_FAMILIES)]
     stats["kapsam_disi_sonrasi"] = len(out)
 
