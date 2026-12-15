@@ -72,7 +72,9 @@ def download_bgl(data_dir: Path = config.DATA_DIR) -> Path:
 
     checksum = _md5(zip_path)
     if checksum != config.BGL_ZIP_MD5:
-        raise ValueError(f"MD5 uyuşmuyor ({checksum}); dosya bozuk olabilir, silip tekrar indirin.")
+        # Bozuk veya yarım inmiş dosya bir sonraki denemeyi engellemesin diye silinir.
+        zip_path.unlink()
+        raise ValueError(f"MD5 uyuşmuyor ({checksum}); bozuk dosya silindi, betiği tekrar çalıştırın.")
     print("[bilgi] MD5 doğrulandı.")
 
     with zipfile.ZipFile(zip_path) as zf:
