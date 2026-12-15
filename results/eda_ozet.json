@@ -1,0 +1,28 @@
+{
+  "on_isleme": {
+    "ham_satir": 4713493,
+    "kapsam_disi_sonrasi": 4713222,
+    "bos_mesaj_sonrasi": 4713222,
+    "tekrar_temizleme_sonrasi": 358332,
+    "sablon_sinirlama_sonrasi": 34459,
+    "sablon_sayisi": 14611,
+    "atilan_bozuk_satir": 34470
+  },
+  "ham_aile_dagilimi": {
+    "normal": 4365033,
+    "cekirdek": 284344,
+    "uygulama": 63845,
+    "diger": 271
+  },
+  "islenmis_aile_dagilimi": {
+    "normal": 31911,
+    "uygulama": 1625,
+    "cekirdek": 923
+  },
+  "aile_sablon_sayisi": {
+    "cekirdek": 45,
+    "diger": 15,
+    "normal": 14552,
+    "uygulama": 17
+  }
+}

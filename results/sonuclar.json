@@ -1,0 +1,428 @@
+{
+  "baseline_random": {
+    "model": "baseline",
+    "senaryo": "random",
+    "kat_sayisi": 1,
+    "makro_f1_ortalama": 0.9953281290383993,
+    "makro_f1_std": 0.0,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9953281290383993,
+        "makro_kesinlik": 0.9962003711464454,
+        "makro_duyarlilik": 0.9944607732950068,
+        "test_boyutu": 6892
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.9890710382513661,
+        "recall": 0.9836956521739131,
+        "f1-score": 0.9863760217983651,
+        "support": 184.0
+      },
+      "normal": {
+        "precision": 0.9995300751879699,
+        "recall": 0.9996866677111076,
+        "f1-score": 0.9996083653168325,
+        "support": 6383.0
+      },
+      "uygulama": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 325.0
+      },
+      "accuracy": 0.9992745211839814,
+      "macro avg": {
+        "precision": 0.9962003711464454,
+        "recall": 0.9944607732950068,
+        "f1-score": 0.9953281290383993,
+        "support": 6892.0
+      },
+      "weighted avg": {
+        "precision": 0.9992730036220348,
+        "recall": 0.9992745211839814,
+        "f1-score": 0.9992735612054905,
+        "support": 6892.0
+      }
+    },
+    "verimlilik": {
+      "satir_per_saniye_cpu": 51394.59490148005,
+      "model_boyutu_mb": 0.2863779067993164
+    }
+  },
+  "baseline_template": {
+    "model": "baseline",
+    "senaryo": "template",
+    "kat_sayisi": 5,
+    "makro_f1_ortalama": 0.9237836551639045,
+    "makro_f1_std": 0.04369361829731864,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9176039231103864,
+        "makro_kesinlik": 0.8734890797988285,
+        "makro_duyarlilik": 0.9891781600879365,
+        "test_boyutu": 8072
+      },
+      {
+        "kat": 1,
+        "makro_f1": 0.8762202368769046,
+        "makro_kesinlik": 0.8300218426930757,
+        "makro_duyarlilik": 0.9636663418202862,
+        "test_boyutu": 6243
+      },
+      {
+        "kat": 2,
+        "makro_f1": 0.977907194857778,
+        "makro_kesinlik": 0.9758281573498965,
+        "makro_duyarlilik": 0.9800934463082047,
+        "test_boyutu": 5805
+      },
+      {
+        "kat": 3,
+        "makro_f1": 0.970046467145231,
+        "makro_kesinlik": 0.980031649790105,
+        "makro_duyarlilik": 0.9617466617827288,
+        "test_boyutu": 6951
+      },
+      {
+        "kat": 4,
+        "makro_f1": 0.877140453829223,
+        "makro_kesinlik": 0.9465421694095669,
+        "makro_duyarlilik": 0.8360270817215861,
+        "test_boyutu": 7388
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.7515583259127337,
+        "recall": 0.914409534127844,
+        "f1-score": 0.8250244379276638,
+        "support": 923.0
+      },
+      "normal": {
+        "precision": 0.9972869806618505,
+        "recall": 0.9906615273730062,
+        "f1-score": 0.9939632133312373,
+        "support": 31911.0
+      },
+      "uygulama": {
+        "precision": 0.9883934025656689,
+        "recall": 0.9956923076923077,
+        "f1-score": 0.9920294297976702,
+        "support": 1625.0
+      },
+      "accuracy": 0.988856322005862,
+      "macro avg": {
+        "precision": 0.9124129030467509,
+        "recall": 0.9669211230643859,
+        "f1-score": 0.9370056936855237,
+        "support": 34459.0
+      },
+      "weighted avg": {
+        "precision": 0.990285627960387,
+        "recall": 0.988856322005862,
+        "f1-score": 0.9893469189541647,
+        "support": 34459.0
+      }
+    },
+    "verimlilik": {
+      "satir_per_saniye_cpu": 74210.44538741666,
+      "model_boyutu_mb": 0.26125335693359375
+    }
+  },
+  "distilbert_random": {
+    "model": "distilbert",
+    "senaryo": "random",
+    "kat_sayisi": 1,
+    "makro_f1_ortalama": 0.9897933542102512,
+    "makro_f1_std": 0.0,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9897933542102512,
+        "makro_kesinlik": 0.9839546235971323,
+        "makro_duyarlilik": 0.9957501470164182,
+        "test_boyutu": 6892
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.9732620320855615,
+        "recall": 0.9891304347826086,
+        "f1-score": 0.9811320754716981,
+        "support": 184.0
+      },
+      "normal": {
+        "precision": 0.999686176055233,
+        "recall": 0.9981200062666458,
+        "f1-score": 0.9989024772656006,
+        "support": 6383.0
+      },
+      "uygulama": {
+        "precision": 0.9789156626506024,
+        "recall": 1.0,
+        "f1-score": 0.989345509893455,
+        "support": 325.0
+      },
+      "accuracy": 0.997968659315148,
+      "macro avg": {
+        "precision": 0.9839546235971323,
+        "recall": 0.9957501470164182,
+        "f1-score": 0.9897933542102512,
+        "support": 6892.0
+      },
+      "weighted avg": {
+        "precision": 0.9980012574036189,
+        "recall": 0.997968659315148,
+        "f1-score": 0.9979773802943258,
+        "support": 6892.0
+      }
+    },
+    "verimlilik": {
+      "egitim_kaybi": [
+        0.1407515558626464,
+        0.009422957185054037
+      ],
+      "satir_per_saniye_cuda": 521.9653178864688,
+      "satir_per_saniye_cpu": 17.226533505748268,
+      "model_boyutu_mb": 255.4160270690918,
+      "parametre_sayisi": 66955779
+    }
+  },
+  "distilbert_template": {
+    "model": "distilbert",
+    "senaryo": "template",
+    "kat_sayisi": 5,
+    "makro_f1_ortalama": 0.883723854697579,
+    "makro_f1_std": 0.06749826556947354,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9146992038075163,
+        "makro_kesinlik": 0.869612803960961,
+        "makro_duyarlilik": 0.989662648094415,
+        "test_boyutu": 8072
+      },
+      {
+        "kat": 1,
+        "makro_f1": 0.8741064540555646,
+        "makro_kesinlik": 0.8171864132784451,
+        "makro_duyarlilik": 0.9945217895665822,
+        "test_boyutu": 6243
+      },
+      {
+        "kat": 2,
+        "makro_f1": 0.9856229141822507,
+        "makro_kesinlik": 0.9792304739154546,
+        "makro_duyarlilik": 0.9922281817859945,
+        "test_boyutu": 5805
+      },
+      {
+        "kat": 3,
+        "makro_f1": 0.7788024569725915,
+        "makro_kesinlik": 0.9565970837312667,
+        "makro_duyarlilik": 0.7474935172962098,
+        "test_boyutu": 6951
+      },
+      {
+        "kat": 4,
+        "makro_f1": 0.8653882444699725,
+        "makro_kesinlik": 0.8978904347192359,
+        "makro_duyarlilik": 0.841654974670985,
+        "test_boyutu": 7388
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.6681222707423581,
+        "recall": 0.6630552546045504,
+        "f1-score": 0.6655791190864601,
+        "support": 923.0
+      },
+      "normal": {
+        "precision": 0.9901803921568627,
+        "recall": 0.9890633323932186,
+        "f1-score": 0.9896215470479416,
+        "support": 31911.0
+      },
+      "uygulama": {
+        "precision": 0.9724220623501199,
+        "recall": 0.9981538461538462,
+        "f1-score": 0.9851199514120862,
+        "support": 1625.0
+      },
+      "accuracy": 0.9807597434632461,
+      "macro avg": {
+        "precision": 0.8769082417497801,
+        "recall": 0.8834241443838717,
+        "f1-score": 0.8801068725154959,
+        "support": 34459.0
+      },
+      "weighted avg": {
+        "precision": 0.9807164804936819,
+        "recall": 0.9807597434632461,
+        "f1-score": 0.9807296391598219,
+        "support": 34459.0
+      }
+    },
+    "verimlilik": {
+      "egitim_kaybi": [
+        0.14809839966283603,
+        0.00935303424160476
+      ],
+      "satir_per_saniye_cuda": 530.2628157898448,
+      "satir_per_saniye_cpu": 16.38012018919576,
+      "model_boyutu_mb": 255.4160270690918,
+      "parametre_sayisi": 66955779
+    }
+  },
+  "bert_random": {
+    "model": "bert",
+    "senaryo": "random",
+    "kat_sayisi": 1,
+    "makro_f1_ortalama": 0.9879874383922842,
+    "makro_f1_std": 0.0,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9879874383922842,
+        "makro_kesinlik": 0.9805215677174711,
+        "makro_duyarlilik": 0.9956457029201206,
+        "test_boyutu": 6892
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.9629629629629629,
+        "recall": 0.9891304347826086,
+        "f1-score": 0.9758713136729222,
+        "support": 184.0
+      },
+      "normal": {
+        "precision": 0.9996860775388479,
+        "recall": 0.9978066739777534,
+        "f1-score": 0.9987454916104751,
+        "support": 6383.0
+      },
+      "uygulama": {
+        "precision": 0.9789156626506024,
+        "recall": 1.0,
+        "f1-score": 0.989345509893455,
+        "support": 325.0
+      },
+      "accuracy": 0.9976784677887406,
+      "macro avg": {
+        "precision": 0.9805215677174711,
+        "recall": 0.9956457029201206,
+        "f1-score": 0.9879874383922842,
+        "support": 6892.0
+      },
+      "weighted avg": {
+        "precision": 0.9977262055248255,
+        "recall": 0.9976784677887406,
+        "f1-score": 0.997691538795829,
+        "support": 6892.0
+      }
+    },
+    "verimlilik": {
+      "egitim_kaybi": [
+        0.13888985831063594,
+        0.01216570606234801
+      ],
+      "satir_per_saniye_cuda": 270.63267147039846,
+      "satir_per_saniye_cpu": 9.109663235439477,
+      "model_boyutu_mb": 417.6504020690918,
+      "parametre_sayisi": 109484547
+    }
+  },
+  "bert_template": {
+    "model": "bert",
+    "senaryo": "template",
+    "kat_sayisi": 5,
+    "makro_f1_ortalama": 0.9043547611715562,
+    "makro_f1_std": 0.0731448622814343,
+    "katlar": [
+      {
+        "kat": 0,
+        "makro_f1": 0.9156152043724681,
+        "makro_kesinlik": 0.8707276132938929,
+        "makro_duyarlilik": 0.9897940196130697,
+        "test_boyutu": 8072
+      },
+      {
+        "kat": 1,
+        "makro_f1": 0.7795854040877304,
+        "makro_kesinlik": 0.7648280015551568,
+        "makro_duyarlilik": 0.8001650858654591,
+        "test_boyutu": 6243
+      },
+      {
+        "kat": 2,
+        "makro_f1": 0.9835245872539925,
+        "makro_kesinlik": 0.9789833461026246,
+        "makro_duyarlilik": 0.9881631411355878,
+        "test_boyutu": 5805
+      },
+      {
+        "kat": 3,
+        "makro_f1": 0.9673457875077117,
+        "makro_kesinlik": 0.9914672671465654,
+        "makro_duyarlilik": 0.9473710438847739,
+        "test_boyutu": 6951
+      },
+      {
+        "kat": 4,
+        "makro_f1": 0.8757028226358777,
+        "makro_kesinlik": 0.9290113563001953,
+        "makro_duyarlilik": 0.8417992123747208,
+        "test_boyutu": 7388
+      }
+    ],
+    "birlesik_sinif_raporu": {
+      "cekirdek": {
+        "precision": 0.7365988909426987,
+        "recall": 0.8634886240520043,
+        "f1-score": 0.7950124688279302,
+        "support": 923.0
+      },
+      "normal": {
+        "precision": 0.9959358558331496,
+        "recall": 0.9906301902165398,
+        "f1-score": 0.9932759379123987,
+        "support": 31911.0
+      },
+      "uygulama": {
+        "precision": 0.9908312958435208,
+        "recall": 0.9975384615384615,
+        "f1-score": 0.9941735663906777,
+        "support": 1625.0
+      },
+      "accuracy": 0.987550422240924,
+      "macro avg": {
+        "precision": 0.9077886808731229,
+        "recall": 0.9505524252690019,
+        "f1-score": 0.9274873243770022,
+        "support": 34459.0
+      },
+      "weighted avg": {
+        "precision": 0.988748678939536,
+        "recall": 0.987550422240924,
+        "f1-score": 0.9880076905550244,
+        "support": 34459.0
+      }
+    },
+    "verimlilik": {
+      "egitim_kaybi": [
+        0.1448266242692868,
+        0.00891738367831391
+      ],
+      "satir_per_saniye_cuda": 270.70807247991945,
+      "satir_per_saniye_cpu": 8.774977290350211,
+      "model_boyutu_mb": 417.6504020690918,
+      "parametre_sayisi": 109484547
+    }
+  }
+}

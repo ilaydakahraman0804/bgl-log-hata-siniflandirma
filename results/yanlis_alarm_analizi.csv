@@ -1,0 +1,16 @@
+model,template,tahmin,adet,toplam_yanlis_alarm
+TF-IDF + LR,"NFS Mount failed on bglio <NUM> , slept <NUM> seconds, retrying ( <NUM> )",cekirdek,200,298
+TF-IDF + LR,rts: bad message header: expecting type <NUM> instead of type <NUM> (softheader= <HEX> <HEX> <HEX> <HEX> ) PSR <NUM> = <HEX> PSR <NUM> = <HEX> PRXF= <HEX> PIXF= <HEX>,cekirdek,58,298
+TF-IDF + LR,ciod: Error creating node map from file <PATH> : Block device required,uygulama,15,298
+TF-IDF + LR,imprecise machine check........... <NUM>,cekirdek,2,298
+TF-IDF + LR,machine check enable.............. <NUM>,cekirdek,2,298
+DistilBERT,"NFS Mount failed on bglio <NUM> , slept <NUM> seconds, retrying ( <NUM> )",cekirdek,200,349
+DistilBERT,rts: bad message header: expecting type <NUM> instead of type <NUM> (softheader= <HEX> <HEX> <HEX> <HEX> ) PSR <NUM> = <HEX> PSR <NUM> = <HEX> PRXF= <HEX> PIXF= <HEX>,cekirdek,58,349
+DistilBERT,ciod: Error creating node map from file <PATH> : Block device required,uygulama,25,349
+DistilBERT,DDR failing address register: <HEX> <HEX>,cekirdek,12,349
+DistilBERT,ciod: Error creating node map from file <PATH> : Permission denied,uygulama,8,349
+BERT,"NFS Mount failed on bglio <NUM> , slept <NUM> seconds, retrying ( <NUM> )",cekirdek,198,299
+BERT,rts: bad message header: expecting type <NUM> instead of type <NUM> (softheader= <HEX> <HEX> <HEX> <HEX> ) PSR <NUM> = <HEX> PSR <NUM> = <HEX> PRXF= <HEX> PIXF= <HEX>,cekirdek,58,299
+BERT,machine check status register: <HEX>,cekirdek,7,299
+BERT,ciod: Error creating node map from file <PATH> : Bad file descriptor,uygulama,3,299
+BERT,ciod: Error creating node map from file <PATH> : <NUM> : <NUM> Tue <NUM> Jul <NUM> <PATH> : Bad file descriptor,uygulama,3,299

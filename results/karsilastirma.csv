@@ -1,0 +1,4 @@
+Model,Kolay sınav F1,Zor sınav F1 (ort.),Zor sınav F1 (std),CPU hızı (satır/sn),GPU hızı (satır/sn),Boyut (MB),Parametre
+TF-IDF + LR,0.9953,0.9238,0.0437,74210,,0.26,
+DistilBERT,0.9898,0.8837,0.0675,16,530.0,255.42,66955779.0
+BERT,0.988,0.9044,0.0731,9,271.0,417.65,109484547.0

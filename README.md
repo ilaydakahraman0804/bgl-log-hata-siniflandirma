@@ -32,6 +32,8 @@ scripts/
   02_train_baseline.py   # Temel modeli eğit ve değerlendir
   03_train_transformer.py# BERT / DistilBERT eğit ve değerlendir (GPU)
   04_compare.py          # Karşılaştırma tablosu, grafik ve yanlış alarm analizi
+  05_train_app_models.py # Demo modellerini tüm veriyle eğit
+  06_demo.py             # Terminal demosu: iki modelin canlı karşılaştırması
 notebooks/
   colab_calistir.ipynb   # Google Colab'da uçtan uca çalıştırma
 results/                 # Sonuçlar ve grafikler
@@ -46,6 +48,8 @@ python scripts/02_train_baseline.py
 python scripts/03_train_transformer.py --model distilbert   # GPU önerilir
 python scripts/03_train_transformer.py --model bert
 python scripts/04_compare.py
+python scripts/05_train_app_models.py   # demo için
+python scripts/06_demo.py --examples
 ```
 Colab'da tek tıkla açmak için:
 https://colab.research.google.com/github/ilaydakahraman0804/bgl-log-hata-siniflandirma/blob/main/notebooks/colab_calistir.ipynb
