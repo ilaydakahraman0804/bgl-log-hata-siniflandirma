@@ -52,7 +52,17 @@ def download_bgl(data_dir: Path = config.DATA_DIR) -> Path:
     zip_path = data_dir / "BGL.zip"
     if not zip_path.exists():
         print("[bilgi] BGL.zip indiriliyor (~58 MB)...")
-        with requests.get(config.BGL_URL, stream=True, timeout=60) as r:
+        # Zenodo, varsayılan "python-requests" kimliğiyle gelen istekleri bazen
+        # 403 (Forbidden) ile reddediyor; tarayıcı benzeri bir kimlik gönderiyoruz.
+        headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                                 "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+        with requests.get(config.BGL_URL, stream=True, timeout=60, headers=headers) as r:
+            if r.status_code == 403:
+                raise RuntimeError(
+                    "Zenodo indirmeyi reddetti (403). BGL.zip dosyasını tarayıcıdan "
+                    f"{config.BGL_URL} adresinden indirip {zip_path} konumuna koyun, "
+                    "sonra bu betiği tekrar çalıştırın."
+                )
             r.raise_for_status()
             total = int(r.headers.get("content-length", 0))
             with open(zip_path, "wb") as f, tqdm(total=total, unit="B", unit_scale=True) as bar:
